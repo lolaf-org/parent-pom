@@ -12,9 +12,13 @@ matching `[x.y.z]:` link definition at the foot of the file.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-06
+
 ### Added
 
 - The parent POM for the lolaf-org Maven projects, `org.lolaf:lolaf-parent`. A project that inherits it gets
   the plugin and test library versions, Lombok and the test libraries as dependencies, jars with a manifest and
   the license file, sources and javadoc jars, the license header check and the `release` profile for Maven
   Central. The [README](README.md) lists what a project still declares and the properties it can set.
+
+[1.0.0]: https://github.com/lolaf-org/parent-pom/releases/tag/v1.0.0
