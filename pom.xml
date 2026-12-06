@@ -4,7 +4,7 @@
 
     <groupId>org.lolaf</groupId>
     <artifactId>lolaf-parent</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <name>Lolaf Parent</name>
@@ -42,7 +42,7 @@
         <!-- HTTPS rather than ssh: the credential that pushes a release is a token. -->
         <developerConnection>scm:git:https://github.com/lolaf-org/parent-pom.git</developerConnection>
         <url>https://github.com/lolaf-org/parent-pom</url>
-        <tag>v1.0.0</tag>
+        <tag>HEAD</tag>
     </scm>
 
     <issueManagement>
