@@ -384,6 +384,9 @@ limitations under the License.</inlineHeader>
                                     <exclude>**/src/test/resources/**</exclude>
                                     <exclude>**/*.json</exclude>
                                     <exclude>**/*.html</exclude>
+                                    <exclude>**/*.ini</exclude>
+                                    <exclude>**/.env</exclude>
+                                    <exclude>**/.env.example</exclude>
                                 </excludes>
                             </licenseSet>
                         </licenseSets>

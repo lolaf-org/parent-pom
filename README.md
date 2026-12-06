@@ -32,8 +32,8 @@ from the directory that holds `.mvn`, and the license header check runs from it.
 ### The license header check
 
 The check runs by itself from the directory that holds `.mvn`, over every module. It skips build and
-documentation files (`pom.xml`, `*.md`, `*.txt`, `*.yml`, `*.sh`, `*.json`, `*.html`, `.mvn`) and the resources
-directories. A project with more to skip adds to the list in its root, under `pluginManagement`.
+documentation files (`pom.xml`, `*.md`, `*.txt`, `*.yml`, `*.sh`, `*.json`, `*.html`, `*.ini`, `.env`,
+`.env.example`, `.mvn`) and the resources directories. A project with more to skip adds to the list in its root, under `pluginManagement`.
 `combine.children="append"` is required: without it the project's list replaces the common one.
 
 ```xml
@@ -44,7 +44,7 @@ directories. A project with more to skip adds to the list in its root, under `pl
         <licenseSets>
             <licenseSet>
                 <excludes combine.children="append">
-                    <exclude>**/.env</exclude>
+                    <exclude>**/src/main/docker/conf/**</exclude>
                 </excludes>
             </licenseSet>
         </licenseSets>
