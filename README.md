@@ -79,7 +79,7 @@ The project needs no `release` profile of its own: `-P release` activates the pa
 
 - **Dependencies**: Lombok (`provided`), JUnit Jupiter, AssertJ, Mockito and Awaitility (`test`).
 - **Managed versions**, to declare without a `<version>`: SLF4J (`slf4j-api`, `slf4j-simple`), `slf4j-test`,
-  JSpecify, JMH, `mockito-junit-jupiter`.
+  JSpecify, JMH, `mockito-junit-jupiter`, picocli.
 - **A jar** with `Implementation-*` and `Specification-*` manifest entries, `Automatic-Module-Name` and
   `META-INF/LICENSE.txt`, plus a sources jar and a javadoc jar built from the delomboked sources.
 - **Tests** run with Mockito loaded as an agent and JaCoCo recording coverage.
