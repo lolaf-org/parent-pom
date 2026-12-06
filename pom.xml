@@ -52,13 +52,6 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <!-- Reproducible builds. Each project declares its own: maven-release-plugin only moves the one in the
-             pom it releases. -->
-        <project.build.outputTimestamp>2026-12-06T17:52:35Z</project.build.outputTimestamp>
-        <!-- release, not source/target: it compiles against the real Java 11 API, so building on a newer JDK
-             cannot use a method that fails at runtime on 11. -->
-        <maven.compiler.release>11</maven.compiler.release>
-
         <slf4j.version>2.0.17</slf4j.version>
         <jspecify.version>1.0.1</jspecify.version>
         <lombok.version>1.18.48</lombok.version>
@@ -114,6 +107,9 @@
         <release.extraArguments />
 
         <enforcer.jdk.version>[17,)</enforcer.jdk.version>
+        <!-- The year in the license header. Not inceptionYear itself: javadoc prints that one as the start of a
+             range ending this year, so it has to stay a single year. -->
+        <copyright.year>${project.inceptionYear}</copyright.year>
         <automatic.module.name>org.lolaf.MODULE.NAME.NOT.SET</automatic.module.name>
         <license.source.dir>${maven.multiModuleProjectDirectory}</license.source.dir>
         <delombok.skip>false</delombok.skip>
@@ -350,12 +346,12 @@
                     <artifactId>license-maven-plugin</artifactId>
                     <version>${license-maven-plugin.version}</version>
                     <configuration>
-                        <!-- A project declares this plugin in its root alone (inherited=false), and without
-                             aggregate a check run from the root skips every module directory. -->
+                        <!-- The check runs from the project's root alone, see the profile, and without aggregate
+                             it would skip every module directory. -->
                         <aggregate>true</aggregate>
                         <licenseSets>
                             <licenseSet>
-                                <inlineHeader>Copyright © ${project.inceptionYear} ${project.organization.name}
+                                <inlineHeader>Copyright © ${copyright.year} ${project.organization.name}
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -380,6 +376,8 @@ limitations under the License.</inlineHeader>
                                     <exclude>**/lombok.config</exclude>
                                     <exclude>**/src/main/resources/**</exclude>
                                     <exclude>**/src/test/resources/**</exclude>
+                                    <exclude>**/*.json</exclude>
+                                    <exclude>**/*.html</exclude>
                                 </excludes>
                             </licenseSet>
                         </licenseSets>
@@ -582,21 +580,6 @@ limitations under the License.</inlineHeader>
                     </execution>
                 </executions>
             </plugin>
-            <plugin>
-                <groupId>com.mycila</groupId>
-                <artifactId>license-maven-plugin</artifactId>
-                <inherited>false</inherited>
-                <configuration>
-                    <licenseSets>
-                        <licenseSet>
-                            <!-- the project under src/it runs this check itself, with its own year -->
-                            <excludes combine.children="append">
-                                <exclude>src/it/**</exclude>
-                            </excludes>
-                        </licenseSet>
-                    </licenseSets>
-                </configuration>
-            </plugin>
         </plugins>
     </build>
 
@@ -637,6 +620,23 @@ limitations under the License.</inlineHeader>
                 </plugins>
             </build>
         </profile>
+        <!-- A profile, not a plugin with inherited=false: a project would have to declare the plugin again. -->
+        <profile>
+            <id>check-license-headers-from-the-project-root</id>
+            <activation>
+                <file>
+                    <exists>${basedir}/.mvn</exists>
+                </file>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>com.mycila</groupId>
+                        <artifactId>license-maven-plugin</artifactId>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
         <!-- A profile, not a plugin with inherited=false: that still leaves an entry for the plugin in every
              project. Projects have no such file, so nothing of this reaches them. -->
         <profile>
@@ -648,6 +648,20 @@ limitations under the License.</inlineHeader>
             </activation>
             <build>
                 <plugins>
+                    <plugin>
+                        <groupId>com.mycila</groupId>
+                        <artifactId>license-maven-plugin</artifactId>
+                        <configuration>
+                            <licenseSets>
+                                <licenseSet>
+                                    <!-- the project under src/it runs this check itself, with its own year -->
+                                    <excludes combine.children="append">
+                                        <exclude>src/it/**</exclude>
+                                    </excludes>
+                                </licenseSet>
+                            </licenseSets>
+                        </configuration>
+                    </plugin>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-invoker-plugin</artifactId>

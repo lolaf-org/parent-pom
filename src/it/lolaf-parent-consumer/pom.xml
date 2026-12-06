@@ -17,11 +17,13 @@
     <name>Library</name>
     <description>What a lolaf-org project's root pom is left with once it inherits lolaf-parent.</description>
     <url>https://github.com/lolaf-org/library</url>
-    <inceptionYear>2024-2026</inceptionYear>
+    <inceptionYear>2024</inceptionYear>
 
     <properties>
         <project.build.outputTimestamp>2026-01-01T00:00:00Z</project.build.outputTimestamp>
+        <maven.compiler.release>11</maven.compiler.release>
         <surefire.argLine.project>-Dlibrary.flag=project</surefire.argLine.project>
+        <copyright.year>2024-2026</copyright.year>
     </properties>
 
     <modules>
@@ -40,24 +42,21 @@
                         </excludeArtifacts>
                     </configuration>
                 </plugin>
+                <plugin>
+                    <groupId>com.mycila</groupId>
+                    <artifactId>license-maven-plugin</artifactId>
+                    <configuration>
+                        <licenseSets>
+                            <licenseSet>
+                                <excludes combine.children="append">
+                                    <exclude>invoker.properties</exclude>
+                                    <exclude>verify.groovy</exclude>
+                                </excludes>
+                            </licenseSet>
+                        </licenseSets>
+                    </configuration>
+                </plugin>
             </plugins>
         </pluginManagement>
-        <plugins>
-            <plugin>
-                <groupId>com.mycila</groupId>
-                <artifactId>license-maven-plugin</artifactId>
-                <inherited>false</inherited>
-                <configuration>
-                    <licenseSets>
-                        <licenseSet>
-                            <excludes combine.children="append">
-                                <exclude>invoker.properties</exclude>
-                                <exclude>verify.groovy</exclude>
-                            </excludes>
-                        </licenseSet>
-                    </licenseSets>
-                </configuration>
-            </plugin>
-        </plugins>
     </build>
 </project>

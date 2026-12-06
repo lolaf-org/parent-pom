@@ -21,7 +21,9 @@ new JarFile(new File(target, 'library-0.1.0-SNAPSHOT-sources.jar')).withCloseabl
 new JarFile(new File(target, 'library-0.1.0-SNAPSHOT-javadoc.jar')).withCloseable { javadoc ->
     def page = javadoc.getEntry('org/lolaf/it/library/Greeting.html')
     assert page != null
-    assert javadoc.getInputStream(page).text.contains('getRecipient') : 'javadoc must read the delomboked sources'
+    def html = javadoc.getInputStream(page).text
+    assert html.contains('getRecipient') : 'javadoc must read the delomboked sources'
+    assert html.contains('Copyright &#169; 2024&#x2013;2026 <a href="https://www.lolaf.org">Lolaf.org</a>')
 }
 
 assert log.contains('Tests run: 2, Failures: 0, Errors: 0, Skipped: 0')

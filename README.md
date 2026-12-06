@@ -19,29 +19,32 @@ In the project's root POM:
 The root POM then declares only what is its own:
 
 - its coordinates, `name`, `description`, `url`, `inceptionYear`, `scm`, `issueManagement` and `modules`;
-- `project.build.outputTimestamp`, because maven-release-plugin moves it in the POM it releases;
+- `maven.compiler.release`, the Java version its jars target;
+- `project.build.outputTimestamp`: the parent sets none, and maven-release-plugin moves the one in the POM it
+  releases;
 - `sonar.projectKey` and `sonar.coverage.jacoco.xmlReportPaths`;
 - the versions of its own libraries and its dependencies;
-- the two plugin blocks below.
+- the modules that stay off Maven Central, see below.
 
 The repository needs a `.mvn` directory and a `LICENSE.txt` at its root: `LICENSE.txt` is copied into every jar
-from the directory that holds `.mvn`.
+from the directory that holds `.mvn`, and the license header check runs from it.
 
 ### The license header check
 
-The check runs from the root alone, so the root declares the plugin, and adds its own excludes to the common
-ones. `combine.children="append"` is required: without it the project's list replaces the common one.
+The check runs by itself from the directory that holds `.mvn`, over every module. It skips build and
+documentation files (`pom.xml`, `*.md`, `*.txt`, `*.yml`, `*.sh`, `*.json`, `*.html`, `.mvn`) and the resources
+directories. A project with more to skip adds to the list in its root, under `pluginManagement`.
+`combine.children="append"` is required: without it the project's list replaces the common one.
 
 ```xml
 <plugin>
     <groupId>com.mycila</groupId>
     <artifactId>license-maven-plugin</artifactId>
-    <inherited>false</inherited>
     <configuration>
         <licenseSets>
             <licenseSet>
                 <excludes combine.children="append">
-                    <exclude>**/*.html</exclude>
+                    <exclude>**/.env</exclude>
                 </excludes>
             </licenseSet>
         </licenseSets>
@@ -49,8 +52,10 @@ ones. `combine.children="append"` is required: without it the project's list rep
 </plugin>
 ```
 
-The header text is in the parent. Its year is the project's `inceptionYear` and its owner the organization
-name, so a file starts with `Copyright © 2024-2026 Lolaf.org` when `inceptionYear` is `2024-2026`.
+The header text is in the parent. Its owner is the organization name and its year is `copyright.year`, which
+defaults to the project's `inceptionYear`. A project whose files say `Copyright © 2024-2026 Lolaf.org` sets
+`copyright.year` to `2024-2026` and keeps `inceptionYear` a single year: javadoc prints `inceptionYear` as the
+start of a range that ends this year.
 
 ### What stays off Maven Central
 
@@ -85,8 +90,9 @@ The project needs no `release` profile of its own: `-P release` activates the pa
 
 | property | default | set it to |
 |---|---|---|
-| `maven.compiler.release` | `11` | the Java version the jars target |
+| `maven.compiler.release` | none | the Java version the jars target, in the root. A project that compiles against JDK internals sets `maven.compiler.source` and `maven.compiler.target` instead |
 | `enforcer.jdk.version` | `[17,)` | the JDKs the build accepts |
+| `copyright.year` | `${project.inceptionYear}` | the year or years in the license header |
 | `automatic.module.name` | `org.lolaf.MODULE.NAME.NOT.SET` | the module name, in each published module |
 | `surefire.argLine.project` | empty | JVM flags for every test of the project, in the root |
 | `surefire.argLine.extra` | empty | JVM flags for one module's tests |
