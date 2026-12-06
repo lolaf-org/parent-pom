@@ -121,8 +121,8 @@ project does, and checks its jars. To try a change on a real project, `./mvnw in
 ## Releasing, and reaching the projects
 
 A release goes through the `release` workflow, like the libraries. Each project then receives the new version
-as one Dependabot pull request on its `<parent>`. That pull request is never merged automatically: its build does
-not run the `release` profile, so dispatch the project's `release` workflow with `dryRun` on that branch first.
+as one Dependabot pull request on its `<parent>`, merged automatically once its build passes. That build does not
+run the `release` profile, so start a project's next release with `dryRun`.
 
 A change that makes a project edit its POM is a major version.
 
