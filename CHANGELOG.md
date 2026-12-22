@@ -12,6 +12,11 @@ matching `[x.y.z]:` link definition at the foot of the file.
 
 ## [Unreleased]
 
+### Added
+
+- `micrometer-core` is a managed version: declare it without a `<version>`. In a project that imports
+  `spring-boot-dependencies`, this version wins over Spring Boot's. Set `micrometer.version` to change it.
+
 ## [1.0.0] - 2026-12-06
 
 ### Added

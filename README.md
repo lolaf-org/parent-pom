@@ -79,7 +79,7 @@ The project needs no `release` profile of its own: `-P release` activates the pa
 
 - **Dependencies**: Lombok (`provided`), JUnit Jupiter, AssertJ, Mockito and Awaitility (`test`).
 - **Managed versions**, to declare without a `<version>`: SLF4J (`slf4j-api`, `slf4j-simple`), `slf4j-test`,
-  JSpecify, JMH, `mockito-junit-jupiter`, picocli.
+  JSpecify, JMH, `mockito-junit-jupiter`, picocli, `micrometer-core`.
 - **A jar** with `Implementation-*` and `Specification-*` manifest entries, `Automatic-Module-Name` and
   `META-INF/LICENSE.txt`, plus a sources jar and a javadoc jar built from the delomboked sources.
 - **Tests** run with Mockito loaded as an agent and JaCoCo recording coverage.
@@ -105,8 +105,9 @@ flags. A module without `src/main/java` needs nothing: delombok is unbound there
 To move a version for one project or one module, redeclare its property, for example
 `<junit.version>5.14.4</junit.version>` for tests that run on Java 11.
 
-`spring-boot.version` and `micrometer.version` are properties only. A project that uses Spring Boot imports
-`spring-boot-dependencies` itself, and decides where it sits relative to `junit-bom`.
+`spring-boot.version` is a property only. A project that uses Spring Boot imports `spring-boot-dependencies`
+itself, and decides where it sits relative to `junit-bom`. The managed `micrometer-core` wins over the version
+Spring Boot brings: set `micrometer.version` to Spring Boot's if the two differ.
 
 ## Building
 
